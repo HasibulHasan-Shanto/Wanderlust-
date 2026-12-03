@@ -4,9 +4,11 @@ import { useState } from "react";
 import Link from "next/link";
 import { Eye, EyeOff, Lock, Mail } from "lucide-react";
 import { signIn } from "@/lib/auth-client";
+import { useRouter } from "next/navigation";
 
 export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
+  const router = useRouter()
   const handleLogin = async (e) => {
     e.preventDefault()
     const formData = new FormData(e.currentTarget)
@@ -16,12 +18,13 @@ export default function LoginPage() {
       name: userData.name,
       email: userData.email,
       password: userData.password,
-      callbackURL: 'http://localhost:3000/'
+      callbackURL: '/'
     })
     if (data) {
       alert('account login successful')
       console.log('signin data', data);
-      redirect('/')
+      router.push('/')
+      router.refresh();
     }
     if (error) {
       console.log(error);
