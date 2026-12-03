@@ -18,7 +18,7 @@ export default function SignupPage() {
       name: userData.name,
       email: userData.email,
       password: userData.password,
-      callbackURL: 'http://localhost:3000/'
+      callbackURL: process.env.BETTER_AUTH_URL
     })
     if (data) {
       alert('account create successful')
