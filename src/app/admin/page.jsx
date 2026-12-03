@@ -318,7 +318,7 @@ export default function AdminPage() {
                   className="h-10 gap-2 bg-cyan-500 px-5 font-semibold text-white hover:bg-cyan-600"
                 >
                   <Package className="size-4" />
-                  {loading ? 'Adding...' : 'Add Travel Package'}
+                  {loading ? 'Adding...' : 'Add Travel Packages'}
                 </Button>
 
               </div>
@@ -326,7 +326,6 @@ export default function AdminPage() {
             </form>
 
           </Card>
-
         </div>
       </section>
     </>
