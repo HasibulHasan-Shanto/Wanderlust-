@@ -16,7 +16,7 @@ export default function LoginPage() {
       name: userData.name,
       email: userData.email,
       password: userData.password,
-      callbackURL: process.env.BETTER_AUTH_URL
+      callbackURL: 'http://localhost:3000/'
     })
     if (data) {
       alert('account login successful')
