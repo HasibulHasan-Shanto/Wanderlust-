@@ -18,12 +18,13 @@ export default function LoginPage() {
       name: userData.name,
       email: userData.email,
       password: userData.password,
-      callbackURL: process.env.BETTER_AUTH_URL
+      callbackURL: '/'
     })
     if (data) {
       alert('account login successful')
       console.log('signin data', data);
-      router.push('/')
+      router.push("/");
+      router.refresh();
     }
     if (error) {
       console.log(error);
