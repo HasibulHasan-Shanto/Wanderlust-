@@ -4,11 +4,11 @@ import { useState } from "react";
 import Link from "next/link";
 import { Eye, EyeOff, Lock, Mail, User } from "lucide-react";
 import { signUp } from "@/lib/auth-client";
-import { redirect } from "next/navigation";
+import {  useRouter } from "next/navigation";
 
 export default function SignupPage() {
   const [showPassword, setShowPassword] = useState(false);
-
+  const router = useRouter()
   const handleCreateAccount = async (e) => {
     e.preventDefault()
     const formData = new FormData(e.currentTarget)
@@ -23,7 +23,7 @@ export default function SignupPage() {
     if (data) {
       alert('account create successful')
       console.log('signup data', data);
-      redirect('/')
+      router.push('/')
 
     }
     if (error) {
