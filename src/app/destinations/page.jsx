@@ -10,7 +10,7 @@ import Sort from "@/components/Sort";
 
 export default async function DestinationsPage() {
 
-  const res = await fetch('https://wonderlust-drab.vercel.app/add-destinations')
+  const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/add-destinations`)
   const destinations = await res.json()
   console.log(destinations);
 

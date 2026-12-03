@@ -61,7 +61,7 @@ const UpdateDestination = ({ destination }) => {
         // console.log('Update User Details:', userData);
 
         const res = await fetch(
-            `https://wonderlust-drab.vercel.app/add-destinations/${destination._id}`,
+            `${process.env.NEXT_PUBLIC_API_URL}/add-destinations/${destination._id}`,
             {
                 method: 'PATCH',
                 headers: {

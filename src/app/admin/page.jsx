@@ -68,7 +68,7 @@ export default function AdminPage() {
       console.log('verify from client', data);
       
       const res = await fetch(
-        'http://localhost:8000/add-destinations',
+        `${process.env.NEXT_PUBLIC_API_URL}/add-destinations`,
         {
           method: 'POST',
           headers: {

@@ -9,7 +9,7 @@ import { useRouter } from 'next/navigation';
 const DeleteDestination = ({ destination }) => {
     const router = useRouter()
     const handleDelete = async (_id) => {
-        const res = await fetch(`https://wonderlust-drab.vercel.app/add-destinations/${_id}`, {
+        const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/add-destinations/${_id}`, {
             method: 'DELETE'
         })
         const afterDelete = await res.json()

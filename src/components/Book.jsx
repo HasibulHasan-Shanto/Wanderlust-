@@ -25,7 +25,7 @@ const Book = ({ destination }) => {
             departureDate,
             date
         }
-        const res = await fetch('https://wonderlust-drab.vercel.app/bookings', {
+        const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/bookings`, {
             method: 'POST',
             headers: {
                 'content-type': 'application/json'

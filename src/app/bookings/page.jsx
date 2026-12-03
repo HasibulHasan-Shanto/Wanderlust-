@@ -12,7 +12,7 @@ export default async function BookingsPage() {
     headers: await headers()
   })
   const user = session?.user
-  const res = await fetch(`https://wonderlust-drab.vercel.app/bookings/${user?.email}`)
+  const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/bookings/${user?.email}`)
   const bookings = await res.json()
   console.log('here is my specific user from db', bookings);
   return (

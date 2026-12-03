@@ -38,7 +38,7 @@ const DestinationDetailsPage = async ({ params }) => {
     const token = jwtToken?.token
     
     const res = await fetch(
-        `https://wonderlust-drab.vercel.app/add-destinations/${destinationId}`, {
+        `${process.env.NEXT_PUBLIC_API_URL}/add-destinations/${destinationId}`, {
         headers: {
                 authorization: `Bearer ${token}`,
         }

@@ -16,7 +16,7 @@ export default function BookingsTabs({ book }) {
   } = book;
   const router = useRouter()
   const handleDeleteBook = async (_id) => {
-    const res = await fetch(`https://wonderlust-drab.vercel.app/bookings/${_id}`, {
+    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/bookings/${_id}`, {
       method: 'DELETE'
     })
     const data = await res.json()
