@@ -4,42 +4,29 @@ import { useState } from "react";
 import Link from "next/link";
 import { Eye, EyeOff, Lock, Mail } from "lucide-react";
 import { signIn } from "@/lib/auth-client";
-import { useRouter } from "next/navigation";
 
 export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
-  const router = useRouter()
-
   const handleLogin = async (e) => {
-    e.preventDefault();
-
-    const formData = new FormData(e.currentTarget);
-    const userData = Object.fromEntries(formData.entries());
-
-    console.log("get info", {
-      email: userData.email,
-    });
-
+    e.preventDefault()
+    const formData = new FormData(e.currentTarget)
+    const userData = Object.fromEntries(formData.entries())
+    console.log('get info', userData);
     const { data, error } = await signIn.email({
+      name: userData.name,
       email: userData.email,
       password: userData.password,
-      callbackURL: "/",
-    });
-
-    if (error) {
-      console.log("Login error:", error.message);
-      alert(error.message);
-      return;
-    }
-
+      callbackURL: '/'
+    })
     if (data) {
-      console.log("signin successful", data);
-      alert("Login successful!");
-      router.push("/");
-      router.refresh();
+      alert('account login successful')
+      console.log('signin data', data);
+      redirect('/')
     }
-  };
-
+    if (error) {
+      console.log(error);
+    }
+  }
   return (
     <section className="flex flex-1 items-center justify-center bg-[#e5f5f9] px-6 py-16">
       <div className="w-full max-w-md rounded-lg border border-zinc-200/80 bg-white p-8 shadow-sm">
